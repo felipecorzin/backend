@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmación de Reserva - {{bookingReference}}</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f6f4; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333333;">
+  
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #f4f6f4; padding: 30px 15px;">
+    <tr>
+      <td align="center">
+        
+        <!-- Contenedor Principal -->
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width: 600px; width: 100%; background-color: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+          
+          <!-- Cabecera Verde Rural -->
+          <tr>
+            <td style="background-color: #198754; padding: 35px 30px; text-align: center; color: #ffffff;">
+              <p style="margin: 0 0 8px 0; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.9;">
+                Hostal Rural
+              </p>
+              <h1 style="margin: 0; font-size: 26px; font-weight: 700;">
+                ¡Reserva Confirmada!
+              </h1>
+              <p style="margin: 10px 0 0 0; font-size: 15px; opacity: 0.95;">
+                Hola <strong>{{guestName}}</strong>, ya tenemos todo listo para recibirte.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Código de Localización -->
+          <tr>
+            <td style="padding: 25px 30px 10px 30px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #f8f9fa; border: 1px dashed #198754; border-radius: 8px;">
+                <tr>
+                  <td style="padding: 18px; text-align: center;">
+                    <span style="display: block; font-size: 12px; color: #6c757d; text-transform: uppercase; letter-spacing: 1px;">
+                      Código de Localización
+                    </span>
+                    <strong style="display: block; font-size: 24px; color: #198754; font-family: monospace; margin-top: 4px;">
+                      {{bookingReference}}
+                    </strong>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Detalles de la Habitación y Fechas -->
+          <tr>
+            <td style="padding: 20px 30px;">
+              <h2 style="margin: 0 0 15px 0; font-size: 18px; color: #212529; border-bottom: 1px solid #e9ecef; padding-bottom: 10px;">
+                Detalles de tu estancia
+              </h2>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size: 14px; line-height: 1.6;">
+                <tr>
+                  <td style="padding: 6px 0; color: #6c757d; width: 40%;">Habitación:</td>
+                  <td style="padding: 6px 0; font-weight: 600; color: #212529;">{{roomName}}</td>
+                </tr>
+                {{#if bedType}}
+                <tr>
+                  <td style="padding: 6px 0; color: #6c757d;">Configuración:</td>
+                  <td style="padding: 6px 0; color: #212529;">{{bedType}}</td>
+                </tr>
+                {{/if}}
+                <tr>
+                  <td style="padding: 6px 0; color: #6c757d;">Entrada (Check-in):</td>
+                  <td style="padding: 6px 0; font-weight: 600; color: #212529;">{{checkIn}} <span style="font-weight: 400; color: #6c757d;">(a partir de las 15:00 h)</span></td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #6c757d;">Salida (Check-out):</td>
+                  <td style="padding: 6px 0; font-weight: 600; color: #212529;">{{checkOut}} <span style="font-weight: 400; color: #6c757d;">(hasta las 12:00 h)</span></td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #6c757d;">Duración:</td>
+                  <td style="padding: 6px 0; color: #212529;">{{nights}} {{#if isSingleNight}}noche{{else}}noches{{/if}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Desglose Económico (Opcional si envías breakdown) -->
+          {{!-- {{#if breakdown.length}}
+          <tr>
+            <td style="padding: 0 30px 20px 30px;">
+              <h3 style="margin: 0 0 10px 0; font-size: 15px; color: #495057;">Desglose por noche</h3>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size: 13px; border-collapse: collapse;">
+                {{#each breakdown}}
+                <tr style="border-bottom: 1px solid #f1f3f5;">
+                  <td style="padding: 6px 0; color: #6c757d;">{{this.date}} ({{this.appliedRule}})</td>
+                  <td style="padding: 6px 0; text-align: right; color: #212529;">{{this.formattedPrice}}</td>
+                </tr>
+                {{/each}}
+              </table>
+            </td>
+          </tr>
+          {{/if}} --}}
+
+          <!-- Total Pagado -->
+          <tr>
+            <td style="padding: 0 30px 25px 30px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #e9f5ee; border-radius: 8px; padding: 15px 20px;">
+                <tr>
+                  <td style="font-size: 16px; font-weight: 700; color: #146c43;">
+                    Total abonado (IVA incluido)
+                  </td>
+                  <td style="font-size: 20px; font-weight: 700; color: #146c43; text-align: right;">
+                    {{totalPrice}}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Información Práctica de Llegada -->
+          <tr>
+            <td style="padding: 0 30px 30px 30px;">
+              <div style="background-color: #fff8e6; border-left: 4px solid #ffc107; padding: 14px 16px; border-radius: 4px; font-size: 13px; color: #5c4808; line-height: 1.5;">
+                <strong>Información útil para tu viaje:</strong><br>
+                • El desayuno rural casero está incluido y se sirve de 08:30 a 10:30 h.<br>
+                • Si prevés llegar más tarde de las 21:00 h, avísanos respondiendo a este correo para facilitarte el código de acceso autónomo.
+              </div>
+            </td>
+          </tr>
+
+          <!-- Pie de Página -->
+          <tr>
+            <td style="background-color: #f8f9fa; padding: 20px 30px; text-align: center; font-size: 12px; color: #6c757d; border-top: 1px solid #e9ecef;">
+              <p style="margin: 0 0 6px 0;">
+                ¿Necesitas modificar tu reserva o tienes alguna duda?
+              </p>
+              <p style="margin: 0;">
+                Escríbenos a <a href="mailto:reservas@tuhostalrural.es" style="color: #198754; text-decoration: none; font-weight: 600;">reservas@tuhostalrural.es</a> o llámanos al <strong>+34 600 000 000</strong>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+        <!-- Fin Contenedor Principal -->
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

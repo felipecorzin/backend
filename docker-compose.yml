@@ -1,0 +1,12 @@
+services:
+  postgresDB:
+    image: postgres:14.1-alpine
+    restart: always
+    environment:
+      - POSTGRES_USER=felipe
+      - POSTGRES_PASSWORD=felipe19041968
+      - POSTGRES_DB=hostal
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+    ports:
+      - "5436:5432"
