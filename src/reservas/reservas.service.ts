@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException, HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreatePendingReservationDto } from './dto/create-reserva.dto';
 import { UpdateReservaDto } from './dto/update-reserva.dto';
@@ -143,6 +143,55 @@ export class ReservasService {
     };
   }
 
+  async getDailyOperations(date: string) {
+    const [checkIns, checkOuts, inHouseCount, totalRooms] = await Promise.all([
+      // 1. Llegadas previstas hoy (CONFIRMED) o ya registradas hoy (CHECKED_IN)
+      this.reservaRepo.find({
+        where: {
+          checkIn: date,
+          status: In([ReservationStatus.CONFIRMED, ReservationStatus.CHECKED_IN]),
+        },
+        relations: { room: true },
+        order: { room: { name: 'ASC' } },
+      }),
+
+      // 2. Salidas previstas hoy (CHECKED_IN o CONFIRMED) o ya realizadas hoy (CHECKED_OUT)
+      this.reservaRepo.find({
+        where: {
+          checkOut: date,
+          status: In([ReservationStatus.CHECKED_IN, ReservationStatus.CONFIRMED, ReservationStatus.CHECKED_OUT]),
+        },
+        relations: { room: true },
+        order: { room: { name: 'ASC' } },
+      }),
+
+      // 3. Habitaciones ocupadas esta noche (para KPI de ocupación)
+      this.reservaRepo
+        .createQueryBuilder('res')
+        .where('res.checkIn <= :date AND res.checkOut > :date', { date })
+        .andWhere('res.status IN (:...statuses)', {
+          statuses: [ReservationStatus.CONFIRMED, ReservationStatus.CHECKED_IN],
+        })
+        .getCount(),
+
+      this.roomRepo.count(),
+    ]);
+
+    return {
+      date,
+      stats: {
+        totalCheckIns: checkIns.length,
+        pendingCheckIns: checkIns.filter((r) => r.status === ReservationStatus.CONFIRMED).length,
+        totalCheckOuts: checkOuts.length,
+        pendingCheckOuts: checkOuts.filter((r) => r.status !== ReservationStatus.CHECKED_OUT).length,
+        occupiedRooms: inHouseCount,
+        totalRooms,
+      },
+      checkIns,
+      checkOuts,
+    };
+  }
+
   // findAll() {
   //   return `This action returns all reservas`;
   // }
@@ -151,9 +200,9 @@ export class ReservasService {
   //   return `This action returns a #${id} reserva`;
   // }
 
-  // update(id: number, updateReservaDto: UpdateReservaDto) {
-  //   return `This action updates a #${id} reserva`;
-  // }
+  update(id: string, status:any) {
+    return `This action updates a #${id} reserva`;
+  }
 
   // remove(id: number) {
   //   return `This action removes a #${id} reserva`;

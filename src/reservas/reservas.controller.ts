@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestj
 import { ReservasService } from './reservas.service';
 import { CreatePendingReservationDto } from './dto/create-reserva.dto';
 import { UpdateReservaDto } from './dto/update-reserva.dto';
+import { ReservationStatus } from './entities/reserva.entity';
 
 @Controller('reservas')
 export class ReservasController {
@@ -22,6 +23,22 @@ export class ReservasController {
   @Post('resend-confirmation')
   resendConfirmation(@Body('paymentIntentId') paymentIntentId: string) {
     return this.reservasService.resendConfirmationEmail(paymentIntentId);
+  }
+
+  // reservations.controller.ts
+  @Get('admin/daily-operations')
+  getDailyOperations(@Query('date') date?: string) {
+    // Si no se pasa fecha, usa hoy en formato YYYY-MM-DD
+    const targetDate = date || new Date().toISOString().split('T')[0];
+    return this.reservasService.getDailyOperations(targetDate);
+  }
+
+  @Patch(':id/operational-status')
+  updateOperationalStatus(
+    @Param('id') id: string,
+    @Body('status') status: ReservationStatus.CHECKED_IN | ReservationStatus.CHECKED_OUT,
+  ) {
+    return this.reservasService.update(id, { status });
   }
 
   // @Get()

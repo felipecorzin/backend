@@ -2,9 +2,11 @@ import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, Index } from 'typeor
 import { Room } from '../../rooms/entities/room.entity';
 
 export enum ReservationStatus {
-  PENDING = 'PENDING',     // Bloqueo temporal mientras paga
-  CONFIRMED = 'CONFIRMED', // Pagada / Confirmada
-  CANCELLED = 'CANCELLED', // Liberada
+  PENDING = 'PENDING',         // Bloqueo temporal
+  CONFIRMED = 'CONFIRMED',     // Pagada, pendiente de llegada
+  CHECKED_IN = 'CHECKED_IN',   // Huésped alojado en el hostal
+  CHECKED_OUT = 'CHECKED_OUT', // Estancia finalizada
+  CANCELLED = 'CANCELLED',
 }
 
 @Entity('reservas')
